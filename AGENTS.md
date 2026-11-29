@@ -12,6 +12,16 @@ Standalone fork of **Namaz Times**, a GNOME Shell extension.
 - Do not merge from `upstream` automatically. Port changes only by explicit request,
   with verification. See `docs/FORK_POLICY.md`.
 
+## Current state
+
+- Version `2.0.0` is tagged. The Quran player was removed in v2.
+- Releases attach a universal extension zip and a source archive. No `.deb` or
+  `.rpm` packages; EGO publishing stays manual.
+- The popup has a next-prayer summary, a five-row prayer grid, and a More
+  submenu for night times.
+- The 60-second timer is a light heartbeat: countdown and pre-notifications only.
+  Full UI refresh happens on data, settings, or date changes.
+
 ## Priorities
 
 1. Correctness of prayer times, Hijri date, alarms, and audio.

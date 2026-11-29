@@ -28,8 +28,11 @@ failures, and exits non-zero when any check fails.
 
 - `tests/offlineCalc.test.js` — minute offsets, country-to-method mapping, and
   offline Fajr/Dhuhr/Maghrib/Isha ordering, Hijri conversion.
-- `tests/prayerCompute.test.js` — `applyOffsets`, `findNextPrayer`, and
-  `calcJafariNightTimes`.
+- `tests/prayerCompute.test.js` — `applyOffsets`, `findNextPrayer` (including
+  absolute target time and matching `ms`), and `calcJafariNightTimes`.
+
+UI, preferences, alarms, and audio have no automated tests. Use the manual smoke
+matrix in `docs/VERIFICATION.md` after changes in those areas.
 
 ## Coverage targets
 

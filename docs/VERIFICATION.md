@@ -47,14 +47,29 @@ audio, or settings changes:
 
 1. Install the packed extension and enable it in GNOME Extensions.
 2. Confirm the top bar shows the next prayer and a countdown or absolute time.
-3. Open the menu; confirm five prayer rows, Hijri date, and optional night times.
-4. Open Preferences; change location mode, calculation method, offsets, language,
-   and top bar placement. Confirm the widget updates and survives a Shell restart.
-5. Set a prayer time one minute out with notifications and Adhan enabled. Confirm
+3. Open the menu; confirm the summary, five prayer rows, Hijri date, and the More
+   submenu when night times are enabled.
+4. Check EN and AR with 12h/24h and Latin/Arabic-Indic numerals. Confirm no
+   clipping, correct time direction, and readable contrast in light and dark themes.
+5. Open Preferences; confirm Prayer Times / Alerts / Appearance pages. Change
+   location mode, method, offsets, language, and placement, then restart Shell.
+6. Set a prayer time one minute out with notifications and Adhan enabled. Confirm
    the notification and audio.
-6. Confirm the menu has no Quran section and Preferences has no Quran page.
-7. Disable the extension. Confirm no errors in `journalctl -f` and no stray timer
+7. Confirm the menu has no Quran section and Preferences has no Quran page.
+8. Disable the extension. Confirm no errors in `journalctl -f` and no stray timer
    or audio playback.
+
+## Release verification
+
+Pushing a `v*` tag runs `.github/workflows/release.yml`. Confirm the workflow
+passed, then inspect the GitHub Release:
+
+- `namaz-times@ashik-maybe.shell-extension.zip` installs with `gnome-extensions install`.
+- `namaz-times-v*.tar.gz` is the source archive.
+- No `.deb` or `.rpm` assets are attached.
+
+The zip must contain `lib/`, `logic/`, `assets/`, `icon.svg`, `icon.png`, and
+`stylesheet.css`. EGO publication is manual and outside this workflow.
 
 ## Definition of done
 
