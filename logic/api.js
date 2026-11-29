@@ -8,10 +8,17 @@ const CACHE_MAX_AGE_MS = 5 * 24 * 60 * 60 * 1000;
 
 export class AlAdhanAPI {
     constructor() {
-        this.session = new Soup.Session();
-        this.session.timeout = 10;
+        this.session = null;
         this._memoryCache = null;
         this._memoryKey   = null;
+    }
+
+    _getSession() {
+        if (!this.session) {
+            this.session = new Soup.Session();
+            this.session.timeout = 10;
+        }
+        return this.session;
     }
 
     _ensureCacheDirectory() {
@@ -108,7 +115,7 @@ export class AlAdhanAPI {
         if (tz) url += `&timezone=${encodeURIComponent(tz)}`;
         return new Promise((resolve, reject) => {
             const message = Soup.Message.new('GET', url);
-            this.session.send_and_read_async(message, GLib.PRIORITY_DEFAULT, null, (session, res) => {
+            this._getSession().send_and_read_async(message, GLib.PRIORITY_DEFAULT, null, (session, res) => {
                 try {
                     const bytes = session.send_and_read_finish(res);
                     if (message.status_code === 200) {
@@ -227,7 +234,7 @@ export class AlAdhanAPI {
                     `?name=${encodeURIComponent(`${city}, ${country}`)}&count=1&format=json`;
         return new Promise((resolve, reject) => {
             const message = Soup.Message.new('GET', url);
-            this.session.send_and_read_async(message, GLib.PRIORITY_DEFAULT, null, (session, res) => {
+            this._getSession().send_and_read_async(message, GLib.PRIORITY_DEFAULT, null, (session, res) => {
                 try {
                     const bytes = session.send_and_read_finish(res);
                     if (message.status_code === 200) {

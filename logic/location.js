@@ -12,9 +12,15 @@ import { autoMethodFromCountry } from './methods.js';
 export class LocationService {
     constructor(settings, onFailure = null) {
         this._settings = settings;
-        this._session  = new Soup.Session();
+        this._session  = null;
         this._starting = false;
         this._onFailure = onFailure;
+    }
+
+    _getSession() {
+        if (!this._session)
+            this._session = new Soup.Session();
+        return this._session;
     }
 
     start() {
@@ -25,7 +31,7 @@ export class LocationService {
 
     _tryPrimary() {
         const message = Soup.Message.new('GET', 'https://ipwho.is/');
-        this._session.send_and_read_async(message, GLib.PRIORITY_DEFAULT, null, (session, res) => {
+        this._getSession().send_and_read_async(message, GLib.PRIORITY_DEFAULT, null, (session, res) => {
             try {
                 const bytes = session.send_and_read_finish(res);
                 if (message.status_code === 200) {
@@ -46,7 +52,7 @@ export class LocationService {
 
     _tryFallback() {
         const message = Soup.Message.new('GET', 'https://freeipapi.com/api/json');
-        this._session.send_and_read_async(message, GLib.PRIORITY_DEFAULT, null, (session, res) => {
+        this._getSession().send_and_read_async(message, GLib.PRIORITY_DEFAULT, null, (session, res) => {
             try {
                 const bytes = session.send_and_read_finish(res);
                 if (message.status_code === 200) {
