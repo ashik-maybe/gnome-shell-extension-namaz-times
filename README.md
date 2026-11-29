@@ -45,6 +45,17 @@ Open GNOME Extensions, click the gear for **Namaz Times**, and set:
 - notifications and Adhan playback under **Alerts**;
 - language, numerals, top bar placement, and display format under **Appearance**.
 
+## Releases
+
+Pushing a `v*` tag builds a GitHub Release with two distro-independent assets:
+
+- `namaz-times@ashik-maybe.shell-extension.zip` — install with
+  `gnome-extensions install`.
+- `namaz-times-v*.tar.gz` — full source archive.
+
+No `.deb` or `.rpm` packages are published. extensions.gnome.org submission stays
+manual and separate.
+
 ## Development
 
 Agent rules live in `AGENTS.md`. Module boundaries and data flow are in
