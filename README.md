@@ -65,12 +65,17 @@ A lean development container is provided. It includes `gjs`, `glib-compile-schem
 
 ```bash
 podman build -t salat-dev -f Containerfile .
-podman run --rm -it -v "$PWD:/workspace" -w /workspace \
-  --user "$(id -u):$(id -g)" salat-dev
+podman run --rm -it --userns=keep-id -v "$PWD:/workspace:Z" -w /workspace salat-dev
 ```
 
-Replace `podman` with `docker` if preferred. See `docs/VERIFICATION.md` for the
-manual smoke test and definition of done.
+`--userns=keep-id` maps your host UID into the container. `:Z` relabels the bind
+mount for SELinux. With Docker on a non-SELinux system, drop `:Z`:
+
+```bash
+docker run --rm -it -v "$PWD:/workspace" -w /workspace salat-dev
+```
+
+See `docs/VERIFICATION.md` for the manual smoke test and definition of done.
 
 ## License
 
