@@ -1,4 +1,21 @@
+.namaz-hijri-label {
+    font-style: italic;
+}
+
 .namaz-offline-label {
     color: #f9a825;
+    font-weight: bold;
+}
+
+.namaz-summary-name {
+    font-weight: bold;
+    font-size: 1.15em;
+}
+
+.namaz-summary-countdown {
+    font-size: 1.05em;
+}
+
+.namaz-prayer-next {
     font-weight: bold;
 }
