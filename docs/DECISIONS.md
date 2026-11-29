@@ -82,3 +82,14 @@ Format: context, decision, consequences, status.
 - Consequences: Old settings and cached times are abandoned. Existing extensions
   must be uninstalled. Documentation and zip names use the new identity.
 - Status: accepted, 2026-11-29.
+
+## AD-09 Remove Quran player
+
+- Context: The extension is named Namaz Times. Its goal is showing prayer times.
+  Quran streaming adds a large feature surface and two external services.
+- Decision: Remove the Quran menu section, playback engine, reciter/translation
+  settings, and the four related GSettings keys in version 2. Keep all prayer-time
+  calculation, display, Hijri, notification, and Adhan features.
+- Consequences: No calls to `api.alquran.cloud` or `everyayah.com`. Adhan and
+  notification audio remain. Users lose the Quran player.
+- Status: accepted, 2026-11-29.

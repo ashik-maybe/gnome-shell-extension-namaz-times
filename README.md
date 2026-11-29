@@ -1,7 +1,7 @@
 # Namaz Times
 
-GNOME Shell extension for Islamic prayer times, Adhan notifications, and a
-verse-by-verse Quran player. Supports GNOME Shell 45–53.
+GNOME Shell extension for Islamic prayer times and Adhan notifications.
+Supports GNOME Shell 45–53.
 
 This is a standalone fork. It is **not published** on extensions.gnome.org.
 The rename is a clean break: uninstall the old extension and set it up again.
@@ -28,11 +28,10 @@ Settings do not migrate.
 - Adhan at prayer time, with full, 40-second, or 15-second playback, volume
   control, and per-prayer toggles.
 - Pre-prayer notifications with an optional sound.
-- Quran player with nine reciters, Arabic text, and optional English translation.
 - Hijri date and Islamic occasion labels.
 - English and Arabic UI, plus Arabic-Indic numerals.
-- Prayer times can be calculated locally once coordinates are set. Quran audio,
-  Quran text, city lookup, and IP location need a network connection.
+- Prayer times can be calculated locally once coordinates are set. City lookup
+  and IP location need a network connection.
 
 ## Configure
 
@@ -41,7 +40,6 @@ Open GNOME Extensions, click the gear for **Namaz Times**, and set:
 - location: auto IP, city/country, or exact coordinates and timezone;
 - calculation method, juristic school, and per-prayer offsets;
 - notifications and Adhan playback;
-- Quran reciter, volume, and translation;
 - language, numerals, top bar placement, and display format.
 
 ## Development

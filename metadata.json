@@ -1,8 +1,8 @@
 {
   "uuid": "namaz-times@ashik-maybe",
   "name": "Namaz Times",
-  "version": 1,
-  "description": "Prayer times, Adhan, and Quran player for GNOME Shell. Uses aladhan.com for prayer time calculations, geocoding-api.open-meteo.com for city lookup, ipwho.is and freeipapi.com for automatic location detection, and alquran.cloud for Quran recitation.",
+  "version": 2,
+  "description": "Prayer times and Adhan for GNOME Shell. Uses aladhan.com for prayer time calculations, geocoding-api.open-meteo.com for city lookup, and ipwho.is and freeipapi.com for automatic location detection.",
   "shell-version": [
     "45",
     "46",

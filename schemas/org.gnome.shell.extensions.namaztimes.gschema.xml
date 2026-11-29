@@ -15,8 +15,6 @@
     <key name="hour-format" type="b"><default>true</default><summary>Use 12-hour format (AM/PM)</summary></key>
     <key name="topbar-placement" type="i"><default>0</default><summary>Top bar placement (0=Right, 1=Center, 2=Left)</summary></key>
     <key name="topbar-display-format" type="i"><default>0</default><summary>Top bar display format (0=Prayer+Time, 1=Prayer+Remaining, 2=Remaining only, 3=Both)</summary></key>
-    <key name="show-quran-player" type="b"><default>true</default><summary>Show the Quran player section in the widget</summary></key>
-    <key name="show-quran-translation" type="b"><default>false</default><summary>Show English translation under Arabic text</summary></key>
     <key name="show-settings-button" type="b"><default>true</default><summary>Show the Settings button in the widget popup</summary></key>
     <key name="show-hijri-date" type="b"><default>true</default><summary>Show Hijri date in the menu</summary></key>
     <key name="show-prayer-icons" type="b"><default>true</default><summary>Show prayer icons in the menu</summary></key>
@@ -51,10 +49,6 @@
     <key name="play-adhan-for-asr" type="b"><default>true</default><summary>Play Adhan for Asr</summary></key>
     <key name="play-adhan-for-maghrib" type="b"><default>true</default><summary>Play Adhan for Maghrib</summary></key>
     <key name="play-adhan-for-isha" type="b"><default>true</default><summary>Play Adhan for Isha</summary></key>
-
-    <!-- Quran -->
-    <key name="quran-reciter-index" type="i"><default>0</default><summary>Quran Reciter Index</summary></key>
-    <key name="quran-volume" type="d"><default>0.7</default><summary>Quran Volume</summary></key>
 
     <!-- Language -->
     <key name="language-index" type="i"><default>0</default><summary>Language index (0=English, 1=Arabic)</summary></key>

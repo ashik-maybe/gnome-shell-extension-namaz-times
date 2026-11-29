@@ -72,21 +72,7 @@ Status reflects the merged `main` branch.
 
 ## P3
 
-### KI-08 Dead Quran state field
-
-- Location: `lib/state.js:15`, `lib/quranPlayer.js:118`, `lib/quranPlayer.js:141`.
-- Symptom: `_quranGlobalAyah` is written but never read.
-- Pass criteria: remove the field and its writes, or use it for a UI feature.
-- Status: open.
-
-### KI-09 One hardcoded surah label
-
-- Location: `lib/quranPlayer.js:29`.
-- Symptom: `'Select Surah'` is not wrapped in `_()`; the sibling labels are.
-- Pass criteria: use `_('Select Surah')` with `logic/i18n.js`.
-- Status: open.
-
-### KI-10 CI syntax glob misses most `lib/` files
+### KI-08 CI syntax glob misses most `lib/` files
 
 - Location: `.github/workflows/ci.yml:20`.
 - Symptom: The loop checks `lib/controller.js` only, so syntax errors in other
@@ -95,18 +81,18 @@ Status reflects the merged `main` branch.
   an explicit source directory.
 - Status: open.
 
-### KI-11 Docs and metadata disagree about Shell versions
+### KI-09 Docs and metadata disagree about Shell versions
 
 - Location: `README.md:3`, `metadata.json:6-14`.
 - Symptom: README says 45–50+, metadata declares 45–53.
 - Pass criteria: agree on a tested range and update both files.
 - Status: open.
 
-### KI-12 README overstates offline support
+### KI-10 README overstates offline support
 
 - Location: `README.md:3`, `README.md:7`.
-- Symptom: Prayer times work offline after location is set, but surah list, Ayah
-  text, geocoding, and IP detection require network.
+- Symptom: Prayer times work offline after location is set, but city lookup and IP
+  detection require network.
 - Pass criteria: scope the claim to prayer-time calculation.
 - Status: open.
 
@@ -123,3 +109,10 @@ Status reflects the merged `main` branch.
   (`lib/controller.js:172`).
 - Missing coordinates fell through to Makkah times; now shows the no-location
   prompt.
+
+## Removed in version 2
+
+- Quran player: menu section, surah list, verse streaming, translation, reciter,
+  volume settings, and all related state and audio players.
+- The extension no longer contacts `api.alquran.cloud` or `everyayah.com`.
+- Adhan and pre-prayer notification audio remain unchanged.

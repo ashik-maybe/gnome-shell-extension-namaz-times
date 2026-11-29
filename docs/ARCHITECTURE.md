@@ -26,8 +26,7 @@ and expose them through the proxy when a module needs them.
 | `lib/state.js` | Single source of truth for mutable data and UI handles. |
 | `lib/ui.js` | Panel indicator, popup menu, prayer rows, top bar, Hijri display, badges. |
 | `lib/prayerTimes.js` | Coordinate resolution, cache invalidation, online/offline time selection. |
-| `lib/adhan.js` | Prayer alarm scheduling, notification, Adhan playback, Quran resume. |
-| `lib/quranPlayer.js` | Surah menu, verse streaming, dual players, Bismillah handling. |
+| `lib/adhan.js` | Prayer alarm scheduling, notification, Adhan playback. |
 | `logic/api.js` | AlAdhan calendar fetch, in-memory + disk cache, city geocoding. |
 | `logic/offlineCalc.js` | Pure astronomical calculation, Hijri conversion, minute offsets. |
 | `logic/prayerCompute.js` | Pure helpers: `applyOffsets`, `findNextPrayer`, `calcJafariNightTimes`. |
@@ -61,10 +60,8 @@ A 60-second timer calls `_updateUI()`. On date rollover it clears
 
 ## Audio
 
-- Two `AudioPlayer` instances (`_playerA`, `_playerB`) alternate verses so a new
-  `file://` source can load while the other plays.
 - `_adhanPlayer` plays Adhan; `_notifPlayer` plays the short pre-prayer beep.
-- If Adhan starts while Quran is playing, playback pauses and resumes on Adhan end.
+- `logic/audio.js` wraps GStreamer `playbin` for both players.
 
 ## Lifecycle and cleanup
 

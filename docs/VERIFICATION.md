@@ -45,8 +45,9 @@ audio, or settings changes:
 4. Open Preferences; change location mode, calculation method, offsets, language,
    and top bar placement. Confirm the widget updates and survives a Shell restart.
 5. Set a prayer time one minute out with notifications and Adhan enabled. Confirm
-   the notification, audio, and that Quran playback pauses and resumes.
-6. Disable the extension. Confirm no errors in `journalctl -f` and no stray timer
+   the notification and audio.
+6. Confirm the menu has no Quran section and Preferences has no Quran page.
+7. Disable the extension. Confirm no errors in `journalctl -f` and no stray timer
    or audio playback.
 
 ## Definition of done

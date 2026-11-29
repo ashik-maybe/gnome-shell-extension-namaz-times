@@ -177,12 +177,6 @@ export default class SalatPrayerTimePreferences extends ExtensionPreferences {
         settings.bind('hijri-offset', hijriOffsetRow, 'value', Gio.SettingsBindFlags.DEFAULT);
         displayGroup.add(hijriOffsetRow);
 
-        const showQuranRow = new Adw.ActionRow({ title: _('Show Quran Player'), subtitle: _('Display the Quran player section in the widget') });
-        const showQuranSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
-        settings.bind('show-quran-player', showQuranSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        showQuranRow.add_suffix(showQuranSwitch);
-        displayGroup.add(showQuranRow);
-
         const showSettingsRow = new Adw.ActionRow({ title: _('Show Settings Button'), subtitle: _('Show the ⚙ Settings button inside the widget popup') });
         const showSettingsSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
         settings.bind('show-settings-button', showSettingsSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
@@ -412,53 +406,9 @@ export default class SalatPrayerTimePreferences extends ExtensionPreferences {
             adhanPrayerGroup.add(row);
         });
 
-        const page4 = new Adw.PreferencesPage({
-            title: _('Quran'),
-            icon_name: 'media-tape-symbolic',
-            description: _('Quran recitation and text settings.')
-        });
-
-        const quranGroup = new Adw.PreferencesGroup({ title: _('Quran Player') });
-
-        const quranTransRow = new Adw.ActionRow({
-            title: _('Show English Translation'),
-            subtitle: _('Display the Clear Quran translation under the Arabic text')
-        });
-        const quranTransSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
-        settings.bind('show-quran-translation', quranTransSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        quranTransRow.add_suffix(quranTransSwitch);
-        quranGroup.add(quranTransRow);
-
-        const reciterRow = new Adw.ComboRow({
-            title: _('Reciter'),
-            model: Gtk.StringList.new([
-                'Abdul Basit (Murattal)',
-                'Abdul Basit (Mujawwad)',
-                'Abdurrahmaan As-Sudais',
-                'Saood ash-Shuraym',
-                'Mishari Alafasy',
-                'Menshawi (Mujawwad)',
-                'Menshawi (Murattal)',
-                'Husary',
-                'Abu Bakr Al-Shatri'
-            ])
-        });
-        settings.bind('quran-reciter-index', reciterRow, 'selected', Gio.SettingsBindFlags.DEFAULT);
-        quranGroup.add(reciterRow);
-
-        const quranVolRow = new Adw.SpinRow({ title: _('Quran Volume'), numeric: true });
-        quranVolRow.set_digits(2);
-        quranVolRow.set_range(0.0, 1.0);
-        quranVolRow.adjustment.step_increment = 0.05;
-        settings.bind('quran-volume', quranVolRow, 'value', Gio.SettingsBindFlags.DEFAULT);
-        quranGroup.add(quranVolRow);
-
         page3.add(notifGroup);
         page3.add(audioGroup);
         page3.add(adhanPrayerGroup);
         window.add(page3);
-
-        page4.add(quranGroup);
-        window.add(page4);
     }
 }
