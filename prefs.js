@@ -395,24 +395,15 @@ export default class SalatPrayerTimePreferences extends ExtensionPreferences {
         displayGroup.add(showSettingsRow);
 
         const languageGroup = new Adw.PreferencesGroup({
-            title: _('Language / اللغة'),
+            title: _('Language / ভাষা'),
         });
 
         const langRow = new Adw.ComboRow({
             title: _('Language'),
-            model: Gtk.StringList.new(['English', 'العربية (Arabic)'])
+            model: Gtk.StringList.new(['English', 'বাংলা (Bangla)'])
         });
         settings.bind('language-index', langRow, 'selected', Gio.SettingsBindFlags.DEFAULT);
         languageGroup.add(langRow);
-
-        const arabicNumRow = new Adw.ActionRow({
-            title: _('Arabic Numerals (٠١٢٣٤٥٦٧٨٩)'),
-            subtitle: _('Use Arabic-Indic digits for times and dates')
-        });
-        const arabicNumSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
-        settings.bind('use-arabic-numbers', arabicNumSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        arabicNumRow.add_suffix(arabicNumSwitch);
-        languageGroup.add(arabicNumRow);
 
         page3.add(displayGroup);
         page3.add(languageGroup);

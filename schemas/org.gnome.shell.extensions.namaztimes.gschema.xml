@@ -52,8 +52,7 @@
     <key name="play-adhan-for-isha" type="b"><default>true</default><summary>Play Adhan for Isha</summary></key>
 
     <!-- Language -->
-    <key name="language-index" type="i"><default>0</default><summary>Language index (0=English, 1=Arabic)</summary></key>
-    <key name="use-arabic-numbers" type="b"><default>false</default><summary>Use Arabic-Indic numerals</summary></key>
+    <key name="language-index" type="i"><default>0</default><summary>Language index (0=English, 1=Bangla)</summary></key>
 
   </schema>
 </schemalist>
