@@ -133,3 +133,15 @@ Format: context, decision, consequences, status.
   archive; historical `v1.*` tags pushed for continuity.
 - Consequences: GitHub Releases is the primary distribution channel.
 - Status: accepted, 2026-11-29.
+
+## AD-14 English and Bangla only
+
+- Context: The extension is named Namaz Times and targets Bengali-speaking users.
+  Arabic UI strings, RTL/bidi code, and Arabic-Indic numerals add surface without
+  serving the primary audience.
+- Decision: Remove Arabic UI entirely. Use English and Bangla only, with Bengali
+  script prayer names, Hijri months, and messages. Use Latin digits in both
+  languages and store translations as manual `_t(en, bn)` pairs.
+- Consequences: `use-arabic-numbers` and `isolateTime()` are gone. No gettext
+  `.po`/`.mo` build step. `language-index` is now `0=English, 1=Bangla`.
+- Status: accepted, 2026-11-29.

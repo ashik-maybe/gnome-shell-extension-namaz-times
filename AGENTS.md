@@ -14,7 +14,9 @@ Standalone fork of **Namaz Times**, a GNOME Shell extension.
 
 ## Current state
 
-- Version `2.0.0` is tagged. The Quran player was removed in v2.
+- Version `3` is next; `v2.0.0` is the published release. The Quran player was
+  removed in v2.
+- UI languages are English and Bangla only. Latin digits are used in both.
 - Releases attach a universal extension zip and a source archive. No `.deb` or
   `.rpm` packages; EGO publishing stays manual.
 - The popup has a next-prayer summary, a five-row prayer grid, and a More

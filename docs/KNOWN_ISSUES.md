@@ -131,5 +131,6 @@ Status reflects the merged `main` branch.
 - Alarm was rearmed every minute; it is now keyed by absolute prayer timestamp.
 - Full UI refreshed every minute; only countdown and pre-notifications tick now.
 - Top bar label could overflow; it is bounded and ellipsized with a compact fallback.
-- Arabic mixed-direction times are bidi-isolated; badge styling moved to `stylesheet.css`.
+- Badge styling moved to `stylesheet.css`; mixed-language bidi code removed with
+  the switch to English and Bangla.
 - Popup rebuilt with summary, prayer grid, and More submenu; preferences regrouped.

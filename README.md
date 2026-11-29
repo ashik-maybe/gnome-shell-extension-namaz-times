@@ -32,7 +32,7 @@ Settings do not migrate.
   control, and per-prayer toggles.
 - Pre-prayer notifications with an optional sound.
 - Hijri date and Islamic occasion labels.
-- English and Arabic UI, plus Arabic-Indic numerals.
+- English and Bangla UI; Latin digits in both languages.
 - Prayer times can be calculated locally once coordinates are set. City lookup
   and IP location need a network connection.
 
@@ -43,7 +43,7 @@ Open GNOME Extensions, click the gear for **Namaz Times**, and set:
 - location: auto IP, city/country, or exact coordinates and timezone;
 - calculation method, juristic school, and per-prayer offsets;
 - notifications and Adhan playback under **Alerts**;
-- language, numerals, top bar placement, and display format under **Appearance**.
+- language, top bar placement, and display format under **Appearance**.
 
 ## Releases
 

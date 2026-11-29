@@ -1,8 +1,8 @@
 {
   "uuid": "namaz-times@ashik-maybe",
   "name": "Namaz Times",
-  "version": 2,
-  "description": "Prayer times and Adhan for GNOME Shell. Uses aladhan.com for prayer time calculations, geocoding-api.open-meteo.com for city lookup, and ipwho.is and freeipapi.com for automatic location detection.",
+  "version": 3,
+  "description": "Prayer times and Adhan for GNOME Shell, in English and Bangla. Uses aladhan.com for calculation, open-meteo for city lookup, and ipwho.is/freeipapi.com for location.",
   "shell-version": [
     "45",
     "46",

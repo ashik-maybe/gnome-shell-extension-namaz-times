@@ -71,7 +71,7 @@ network or audio use, not at enable time.
 4. More submenu containing Midnight and Last Third when enabled.
 5. Offline badge and settings footer.
 
-Times are bidi-isolated for Arabic, and decorative icons are hidden from the
+Latin digits are used in both languages. Decorative icons are hidden from the
 accessibility tree. Prayer rows, summary, night rows, and settings expose
 accessible names.
 

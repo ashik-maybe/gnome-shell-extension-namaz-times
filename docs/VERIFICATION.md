@@ -49,8 +49,8 @@ audio, or settings changes:
 2. Confirm the top bar shows the next prayer and a countdown or absolute time.
 3. Open the menu; confirm the summary, five prayer rows, Hijri date, and the More
    submenu when night times are enabled.
-4. Check EN and AR with 12h/24h and Latin/Arabic-Indic numerals. Confirm no
-   clipping, correct time direction, and readable contrast in light and dark themes.
+4. Check English and Bangla with 12h/24h and Latin digits. Confirm no clipping
+   and readable contrast in light and dark themes.
 5. Open Preferences; confirm Prayer Times / Alerts / Appearance pages. Change
    location mode, method, offsets, language, and placement, then restart Shell.
 6. Set a prayer time one minute out with notifications and Adhan enabled. Confirm

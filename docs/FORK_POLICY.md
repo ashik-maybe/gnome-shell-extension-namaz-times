@@ -65,4 +65,5 @@ and the read-only `upstream/main` remain.
 - Releases attach the universal extension zip and a source archive.
 - Do not add distro packages without a new decision record.
 - Historical tags `v1.0.0`, `v1.1.0`, and `v1.2.0` are kept for continuity.
-- `v2.0.0` is the current release. Bump `metadata.json` `version` on each release.
+- `v2.0.0` is the published release; version `3` is pending. Bump `metadata.json`
+  `version` on each release.
