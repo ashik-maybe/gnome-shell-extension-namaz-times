@@ -10,9 +10,12 @@ export const AudioPlayer = GObject.registerClass({
 }, class AudioPlayer extends GObject.Object {
     constructor() {
         super();
-        this._player      = null;
-        this._bus         = null;
-        this._currentUri  = null;
+        this._player       = null;
+        this._bus          = null;
+        this._currentUri   = null;
+        this._beepPipeline = null;
+        this._beepWatch    = null;
+        this._beepVolume   = null;
     }
 
     _ensurePlayer() {
@@ -87,19 +90,26 @@ export const AudioPlayer = GObject.registerClass({
     playBeep(volume = 0.3) {
         if (!Gst.is_initialized())
             Gst.init(null);
-        const pipeline = Gst.parse_launch(
-            `audiotestsrc wave=sine freq=880 num-buffers=25 ! ` +
-            `volume volume=${Math.min(1.0, volume)} ! audioconvert ! autoaudiosink`
-        );
-        pipeline.set_state(Gst.State.PLAYING);
-        const bus = pipeline.get_bus();
-        bus.add_watch(GLib.PRIORITY_DEFAULT, (_bus, msg) => {
-            if (msg.type === Gst.MessageType.EOS || msg.type === Gst.MessageType.ERROR) {
-                pipeline.set_state(Gst.State.NULL);
-                return GLib.SOURCE_REMOVE;
-            }
-            return GLib.SOURCE_CONTINUE;
-        });
+
+        if (!this._beepPipeline) {
+            this._beepPipeline = Gst.parse_launch(
+                `audiotestsrc wave=sine freq=880 num-buffers=25 ! ` +
+                `volume volume=0.3 name=beepvol ! audioconvert ! autoaudiosink`
+            );
+            this._beepVolume = this._beepPipeline.get_by_name('beepvol');
+            const bus = this._beepPipeline.get_bus();
+            this._beepWatch = bus.add_watch(GLib.PRIORITY_DEFAULT, (_bus, msg) => {
+                if (msg.type === Gst.MessageType.EOS || msg.type === Gst.MessageType.ERROR) {
+                    this._beepPipeline.set_state(Gst.State.NULL);
+                    return GLib.SOURCE_CONTINUE;
+                }
+                return GLib.SOURCE_CONTINUE;
+            });
+        }
+
+        this._beepVolume.set_property('volume', Math.min(1.0, volume));
+        this._beepPipeline.set_state(Gst.State.NULL);
+        this._beepPipeline.set_state(Gst.State.PLAYING);
     }
 
     _onBusMessage(bus, message) {
@@ -118,6 +128,15 @@ export const AudioPlayer = GObject.registerClass({
         if (this._bus) {
             this._bus.remove_watch();
             this._bus = null;
+        }
+        if (this._beepPipeline) {
+            this._beepPipeline.set_state(Gst.State.NULL);
+            if (this._beepWatch) {
+                GLib.Source.remove(this._beepWatch);
+                this._beepWatch = null;
+            }
+            this._beepPipeline = null;
+            this._beepVolume = null;
         }
         this._player = null;
     }
