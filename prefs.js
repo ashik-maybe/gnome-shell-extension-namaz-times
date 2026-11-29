@@ -14,7 +14,7 @@ export default class SalatPrayerTimePreferences extends ExtensionPreferences {
         initTranslations(this.metadata.path);
 
         const page1 = new Adw.PreferencesPage({
-            title: _('Location & Display'),
+            title: _('Prayer Times'),
             icon_name: 'preferences-system-symbolic',
         });
 
@@ -111,108 +111,6 @@ export default class SalatPrayerTimePreferences extends ExtensionPreferences {
         netMon.connect('network-changed', () => updateLocationVisibility());
         updateLocationVisibility();
 
-        const displayGroup = new Adw.PreferencesGroup({
-            title: _('Display'),
-            description: _('What is shown in the top bar and menu.')
-        });
-
-        const topbarPlacementRow = new Adw.ComboRow({
-            title: _('Top Bar Placement'),
-            model: Gtk.StringList.new(['Right (Default)', 'Center', 'Left'])
-        });
-        settings.bind('topbar-placement', topbarPlacementRow, 'selected', Gio.SettingsBindFlags.DEFAULT);
-        displayGroup.add(topbarPlacementRow);
-
-        const topbarFormatRow = new Adw.ComboRow({
-            title: _('Top Bar Format'),
-            model: Gtk.StringList.new([
-                'Prayer Name + Time (e.g. Dhuhr  12:30 PM)',
-                'Prayer Name + Countdown (e.g. Dhuhr  01:23)',
-                'Countdown only (e.g. 01:23)',
-                'Prayer + Time / Countdown (e.g. Fajr: 4:43 AM / in: 07:43)'
-            ])
-        });
-        settings.bind('topbar-display-format', topbarFormatRow, 'selected', Gio.SettingsBindFlags.DEFAULT);
-        displayGroup.add(topbarFormatRow);
-
-        const hourFormatRow = new Adw.ActionRow({ title: _('12-Hour Format (AM/PM)'), subtitle: _('Off = 24-hour format') });
-        const hourFormatSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
-        settings.bind('hour-format', hourFormatSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        hourFormatRow.add_suffix(hourFormatSwitch);
-        displayGroup.add(hourFormatRow);
-
-        const showHijriRow = new Adw.ActionRow({ title: _('Show Hijri Date'), subtitle: _('Show Islamic calendar date in the menu') });
-        const showHijriSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
-        settings.bind('show-hijri-date', showHijriSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        showHijriRow.add_suffix(showHijriSwitch);
-        displayGroup.add(showHijriRow);
-
-        const showPrayerIconsRow = new Adw.ActionRow({ title: _('Show Prayer Icons'), subtitle: _('Show icons next to prayer names in the menu') });
-        const showPrayerIconsSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
-        settings.bind('show-prayer-icons', showPrayerIconsSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        showPrayerIconsRow.add_suffix(showPrayerIconsSwitch);
-        displayGroup.add(showPrayerIconsRow);
-
-        const showMidnightRow = new Adw.ActionRow({
-            title: _('Show Midnight (Jafari)'),
-            subtitle: _('Half of the night between Sunset and Fajr'),
-        });
-        const showMidnightSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
-        settings.bind('show-midnight', showMidnightSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        showMidnightRow.add_suffix(showMidnightSwitch);
-        displayGroup.add(showMidnightRow);
-
-        const showLastThirdRow = new Adw.ActionRow({
-            title: _('Show Last Third of the Night'),
-            subtitle: _('Start of the final third of the night (Sunset to Fajr)'),
-        });
-        const showLastThirdSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
-        settings.bind('show-last-third', showLastThirdSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        showLastThirdRow.add_suffix(showLastThirdSwitch);
-        displayGroup.add(showLastThirdRow);
-
-        const hijriOffsetRow = new Adw.SpinRow({ title: _('Hijri Date Offset (days)'), subtitle: _('Adjust if displayed date differs from moon sighting'), numeric: true });
-        hijriOffsetRow.set_range(-3, 3);
-        hijriOffsetRow.adjustment.step_increment = 1;
-        settings.bind('hijri-offset', hijriOffsetRow, 'value', Gio.SettingsBindFlags.DEFAULT);
-        displayGroup.add(hijriOffsetRow);
-
-        const showSettingsRow = new Adw.ActionRow({ title: _('Show Settings Button'), subtitle: _('Show the ⚙ Settings button inside the widget popup') });
-        const showSettingsSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
-        settings.bind('show-settings-button', showSettingsSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        showSettingsRow.add_suffix(showSettingsSwitch);
-        displayGroup.add(showSettingsRow);
-
-        const languageGroup = new Adw.PreferencesGroup({
-            title: _('Language / اللغة'),
-        });
-
-        const langRow = new Adw.ComboRow({
-            title: _('Language'),
-            model: Gtk.StringList.new(['English', 'العربية (Arabic)'])
-        });
-        settings.bind('language-index', langRow, 'selected', Gio.SettingsBindFlags.DEFAULT);
-        languageGroup.add(langRow);
-
-        const arabicNumRow = new Adw.ActionRow({
-            title: _('Arabic Numerals (٠١٢٣٤٥٦٧٨٩)'),
-            subtitle: _('Use Arabic-Indic digits for times and dates')
-        });
-        const arabicNumSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
-        settings.bind('use-arabic-numbers', arabicNumSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-        arabicNumRow.add_suffix(arabicNumSwitch);
-        languageGroup.add(arabicNumRow);
-
-        page1.add(locationGroup);
-        page1.add(displayGroup);
-        page1.add(languageGroup);
-        window.add(page1);
-
-        const page2 = new Adw.PreferencesPage({
-            title: _('Calculation'),
-            icon_name: 'accessories-calculator-symbolic',
-        });
-
         const methodGroup = new Adw.PreferencesGroup({
             title: _('Calculation Method'),
             description: _('Select the juristic authority for prayer time calculation.')
@@ -269,12 +167,13 @@ export default class SalatPrayerTimePreferences extends ExtensionPreferences {
             offsetGroup.add(row);
         });
 
-        page2.add(methodGroup);
-        page2.add(offsetGroup);
-        window.add(page2);
+        page1.add(locationGroup);
+        page1.add(methodGroup);
+        page1.add(offsetGroup);
+        window.add(page1);
 
-        const page3 = new Adw.PreferencesPage({
-            title: _('Audio'),
+        const page2 = new Adw.PreferencesPage({
+            title: _('Alerts'),
             icon_name: 'audio-speakers-symbolic',
         });
 
@@ -413,9 +312,110 @@ export default class SalatPrayerTimePreferences extends ExtensionPreferences {
             adhanPrayerGroup.add(row);
         });
 
-        page3.add(notifGroup);
-        page3.add(audioGroup);
-        page3.add(adhanPrayerGroup);
+        page2.add(notifGroup);
+        page2.add(audioGroup);
+        page2.add(adhanPrayerGroup);
+        window.add(page2);
+
+        const page3 = new Adw.PreferencesPage({
+            title: _('Appearance'),
+            icon_name: 'applications-graphics-symbolic',
+        });
+
+        const displayGroup = new Adw.PreferencesGroup({
+            title: _('Display'),
+            description: _('What is shown in the top bar and menu.')
+        });
+
+        const topbarPlacementRow = new Adw.ComboRow({
+            title: _('Top Bar Placement'),
+            model: Gtk.StringList.new(['Right (Default)', 'Center', 'Left'])
+        });
+        settings.bind('topbar-placement', topbarPlacementRow, 'selected', Gio.SettingsBindFlags.DEFAULT);
+        displayGroup.add(topbarPlacementRow);
+
+        const topbarFormatRow = new Adw.ComboRow({
+            title: _('Top Bar Format'),
+            model: Gtk.StringList.new([
+                'Prayer Name + Time (e.g. Dhuhr  12:30 PM)',
+                'Prayer Name + Countdown (e.g. Dhuhr  01:23)',
+                'Countdown only (e.g. 01:23)',
+                'Prayer + Time / Countdown (e.g. Fajr: 4:43 AM / in: 07:43)'
+            ])
+        });
+        settings.bind('topbar-display-format', topbarFormatRow, 'selected', Gio.SettingsBindFlags.DEFAULT);
+        displayGroup.add(topbarFormatRow);
+
+        const hourFormatRow = new Adw.ActionRow({ title: _('12-Hour Format (AM/PM)'), subtitle: _('Off = 24-hour format') });
+        const hourFormatSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
+        settings.bind('hour-format', hourFormatSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
+        hourFormatRow.add_suffix(hourFormatSwitch);
+        displayGroup.add(hourFormatRow);
+
+        const showHijriRow = new Adw.ActionRow({ title: _('Show Hijri Date'), subtitle: _('Show Islamic calendar date in the menu') });
+        const showHijriSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
+        settings.bind('show-hijri-date', showHijriSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
+        showHijriRow.add_suffix(showHijriSwitch);
+        displayGroup.add(showHijriRow);
+
+        const showPrayerIconsRow = new Adw.ActionRow({ title: _('Show Prayer Icons'), subtitle: _('Show icons next to prayer names in the menu') });
+        const showPrayerIconsSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
+        settings.bind('show-prayer-icons', showPrayerIconsSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
+        showPrayerIconsRow.add_suffix(showPrayerIconsSwitch);
+        displayGroup.add(showPrayerIconsRow);
+
+        const showMidnightRow = new Adw.ActionRow({
+            title: _('Show Midnight (Jafari)'),
+            subtitle: _('Half of the night between Sunset and Fajr'),
+        });
+        const showMidnightSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
+        settings.bind('show-midnight', showMidnightSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
+        showMidnightRow.add_suffix(showMidnightSwitch);
+        displayGroup.add(showMidnightRow);
+
+        const showLastThirdRow = new Adw.ActionRow({
+            title: _('Show Last Third of the Night'),
+            subtitle: _('Start of the final third of the night (Sunset to Fajr)'),
+        });
+        const showLastThirdSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
+        settings.bind('show-last-third', showLastThirdSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
+        showLastThirdRow.add_suffix(showLastThirdSwitch);
+        displayGroup.add(showLastThirdRow);
+
+        const hijriOffsetRow = new Adw.SpinRow({ title: _('Hijri Date Offset (days)'), subtitle: _('Adjust if displayed date differs from moon sighting'), numeric: true });
+        hijriOffsetRow.set_range(-3, 3);
+        hijriOffsetRow.adjustment.step_increment = 1;
+        settings.bind('hijri-offset', hijriOffsetRow, 'value', Gio.SettingsBindFlags.DEFAULT);
+        displayGroup.add(hijriOffsetRow);
+
+        const showSettingsRow = new Adw.ActionRow({ title: _('Show Settings Button'), subtitle: _('Show the ⚙ Settings button inside the widget popup') });
+        const showSettingsSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
+        settings.bind('show-settings-button', showSettingsSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
+        showSettingsRow.add_suffix(showSettingsSwitch);
+        displayGroup.add(showSettingsRow);
+
+        const languageGroup = new Adw.PreferencesGroup({
+            title: _('Language / اللغة'),
+        });
+
+        const langRow = new Adw.ComboRow({
+            title: _('Language'),
+            model: Gtk.StringList.new(['English', 'العربية (Arabic)'])
+        });
+        settings.bind('language-index', langRow, 'selected', Gio.SettingsBindFlags.DEFAULT);
+        languageGroup.add(langRow);
+
+        const arabicNumRow = new Adw.ActionRow({
+            title: _('Arabic Numerals (٠١٢٣٤٥٦٧٨٩)'),
+            subtitle: _('Use Arabic-Indic digits for times and dates')
+        });
+        const arabicNumSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
+        settings.bind('use-arabic-numbers', arabicNumSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
+        arabicNumRow.add_suffix(arabicNumSwitch);
+        languageGroup.add(arabicNumRow);
+
+        page3.add(displayGroup);
+        page3.add(languageGroup);
         window.add(page3);
     }
 }
