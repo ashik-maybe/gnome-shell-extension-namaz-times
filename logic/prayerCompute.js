@@ -12,22 +12,26 @@ export function applyOffsets(rawTimes, offsets) {
 }
 
 export function findNextPrayer(times, jsNow) {
+    const base = jsNow.getTime();
     let nextPrayerName = null;
-    let diffMs = Infinity;
+    let nextAt = Infinity;
     for (const [prayer, timeStr] of Object.entries(times || {})) {
         if (!timeStr || timeStr === '--:--') continue;
         const [hStr, mStr] = timeStr.split(':');
         const h = parseInt(hStr, 10);
         const m = parseInt(mStr, 10);
         if (isNaN(h) || isNaN(m)) continue;
-        const pTime = new Date(jsNow.getTime());
+        const pTime = new Date(base);
         pTime.setHours(h, m, 0, 0);
-        if (pTime.getTime() <= jsNow.getTime()) pTime.setDate(pTime.getDate() + 1);
-        const timeDiff = pTime.getTime() - jsNow.getTime();
-        if (timeDiff > 0 && timeDiff < diffMs) { diffMs = timeDiff; nextPrayerName = prayer; }
+        if (pTime.getTime() <= base) pTime.setDate(pTime.getDate() + 1);
+        const at = pTime.getTime();
+        if (at > base && at < nextAt) { nextAt = at; nextPrayerName = prayer; }
     }
-    if (nextPrayerName === null) diffMs = Infinity;
-    return { name: nextPrayerName, ms: diffMs };
+    return {
+        name: nextPrayerName,
+        at: nextAt,
+        ms: nextPrayerName === null ? Infinity : nextAt - base,
+    };
 }
 
 const _nightCache = new Map();

@@ -9,6 +9,9 @@ check('applyOffsets empty', JSON.stringify(applyOffsets({}, {})) === '{}');
 const jsNow = new Date(); jsNow.setHours(10, 0, 0, 0);
 const r = findNextPrayer({ Fajr: '05:00', Dhuhr: '12:00', Asr: '15:00' }, jsNow);
 check('findNextPrayer picks Dhuhr', r.name === 'Dhuhr');
+const expectedAt = new Date(jsNow.getTime()); expectedAt.setHours(12, 0, 0, 0);
+check('findNextPrayer returns absolute time', r.at === expectedAt.getTime());
+check('findNextPrayer ms matches absolute time', r.ms === r.at - jsNow.getTime());
 
 const n = calcJafariNightTimes('18:00', '05:00');
 check('jafari not null', n !== null);
