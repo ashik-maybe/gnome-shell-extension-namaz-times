@@ -93,3 +93,43 @@ Format: context, decision, consequences, status.
 - Consequences: No calls to `api.alquran.cloud` or `everyayah.com`. Adhan and
   notification audio remain. Users lose the Quran player.
 - Status: accepted, 2026-11-29.
+
+## AD-10 Lean runtime pass
+
+- Context: Idle CPU and memory matter on low-end desktops.
+- Decision: Split the 60-second refresh into a light countdown tick and a full
+  refresh; key alarms by absolute timestamp; create Soup and audio services lazily;
+  guard unchanged label writes; reuse the beep pipeline; clear night-time memo on
+  rollover; skip IP geolocation when coordinates exist.
+- Consequences: Countdown stays live with minimal work. No features removed.
+- Status: accepted, 2026-11-29.
+
+## AD-11 Popup and preferences redesign
+
+- Context: The flat menu did not make the next prayer prominent, and preferences
+  mixed calculation with appearance.
+- Decision: Add a summary block and five-row prayer grid, move night times into a
+  More submenu, accent the next row, and regroup preferences into Prayer Times,
+  Alerts, and Appearance. Move typography into `stylesheet.css`.
+- Consequences: Clearer hierarchy, theme-overridable styling, and a smaller first
+  view. Manual UI smoke matrix is required before release.
+- Status: accepted, 2026-11-29.
+
+## AD-12 Universal release artifacts
+
+- Context: Distro packages add version baselines, dependency matrices, and signing
+  obligations that a small extension does not need.
+- Decision: Tag-driven releases attach the universal GNOME Shell zip and a source
+  archive only. No `.deb` or `.rpm`. EGO submission stays manual.
+- Consequences: One artifact works across supported GNOME Shell versions. Users
+  install with `gnome-extensions install`.
+- Status: accepted, 2026-11-29.
+
+## AD-13 v2.0.0 release
+
+- Context: Rebrand, Quran removal, performance work, UI redesign, and packaging fix
+  are complete.
+- Decision: Tag `v2.0.0`; workflow publishes `Namaz Times v2.0.0` with zip and source
+  archive; historical `v1.*` tags pushed for continuity.
+- Consequences: GitHub Releases is the primary distribution channel.
+- Status: accepted, 2026-11-29.

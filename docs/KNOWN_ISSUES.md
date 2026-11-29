@@ -64,11 +64,10 @@ Status reflects the merged `main` branch.
 
 ### KI-07 Test Adhan watch is not removed
 
-- Location: `prefs.js:389`.
-- Symptom: `bus.add_watch()` has no matching `remove_watch()` in `stopTestAdhan()`.
-  The watch can outlive the pipeline.
-- Pass criteria: store the watch source ID and remove it on stop and EOS/error.
-- Status: open.
+- Location: `prefs.js` test-Adhan block.
+- Symptom: `bus.add_watch()` had no matching source removal in `stopTestAdhan()`.
+- Resolution: `testWatchId` is stored and removed on stop, EOS, and error.
+- Status: fixed in v2.0.0.
 
 ## P3
 
@@ -77,24 +76,32 @@ Status reflects the merged `main` branch.
 - Location: `.github/workflows/ci.yml:20`.
 - Symptom: The loop checks `lib/controller.js` only, so syntax errors in other
   `lib/*.js` files pass CI.
-- Pass criteria: change the glob to `lib/*.js`. Also verify the packaging step uses
-  an explicit source directory.
+- Pass criteria: change the glob to `lib/*.js`. The packaging half is fixed: CI and
+  release use explicit `--extra-source` flags and verify zip contents.
 - Status: open.
 
 ### KI-09 Docs and metadata disagree about Shell versions
 
-- Location: `README.md:3`, `metadata.json:6-14`.
-- Symptom: README says 45–50+, metadata declares 45–53.
-- Pass criteria: agree on a tested range and update both files.
-- Status: open.
+- Location: `README.md`, `metadata.json`.
+- Symptom: README said 45–50+, metadata declares 45–53.
+- Resolution: both now state 45–53.
+- Status: fixed in v2.0.0.
 
 ### KI-10 README overstates offline support
 
-- Location: `README.md:3`, `README.md:7`.
+- Location: `README.md`.
 - Symptom: Prayer times work offline after location is set, but city lookup and IP
   detection require network.
-- Pass criteria: scope the claim to prayer-time calculation.
-- Status: open.
+- Resolution: README scopes offline support to prayer-time calculation.
+- Status: fixed in v2.0.0.
+
+### KI-11 Actions emit a Node 20 deprecation warning
+
+- Location: `.github/workflows/release.yml` (and `ci.yml` checkout step).
+- Symptom: `actions/checkout@v4` and `softprops/action-gh-release@v2` target Node 20;
+  the runner forces Node 24 and prints an annotation. Workflows still pass.
+- Pass criteria: move to Node 24 capable action versions or use `gh release create`.
+- Status: open, low priority.
 
 ## Fixed during branch integration
 
@@ -116,3 +123,13 @@ Status reflects the merged `main` branch.
   volume settings, and all related state and audio players.
 - The extension no longer contacts `api.alquran.cloud` or `everyayah.com`.
 - Adhan and pre-prayer notification audio remain unchanged.
+
+## Fixed after v2.0.0
+
+- Bundle omitted `lib/`, `logic/`, `assets/`, and icons; pack commands now pass
+  explicit sources and verify zip contents.
+- Alarm was rearmed every minute; it is now keyed by absolute prayer timestamp.
+- Full UI refreshed every minute; only countdown and pre-notifications tick now.
+- Top bar label could overflow; it is bounded and ellipsized with a compact fallback.
+- Arabic mixed-direction times are bidi-isolated; badge styling moved to `stylesheet.css`.
+- Popup rebuilt with summary, prayer grid, and More submenu; preferences regrouped.

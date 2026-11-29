@@ -52,3 +52,17 @@ If a port would reintroduce a fixed regression, stop and report the conflict.
 - Use short descriptive branch names, for example `fix/hijri-month-rollover`.
 - One concern per branch. Do not mix feature work with mechanical refactors.
 - Open a pull request only when asked. Never push without explicit approval.
+
+## Branch pruning
+
+All feature branches were merged into `main` and then deleted locally and on
+`origin` on 2026-11-29. Their commits remain reachable from `main`. Only `main`
+and the read-only `upstream/main` remain.
+
+## Release tags
+
+- A `v*` tag triggers `.github/workflows/release.yml`.
+- Releases attach the universal extension zip and a source archive.
+- Do not add distro packages without a new decision record.
+- Historical tags `v1.0.0`, `v1.1.0`, and `v1.2.0` are kept for continuity.
+- `v2.0.0` is the current release. Bump `metadata.json` `version` on each release.
