@@ -24,7 +24,7 @@ and expose them through the proxy when a module needs them.
 | `extension.js` | Extension entry point and lifecycle. |
 | `lib/controller.js` | Service setup, signal wiring, timers, `_updateUI()`, teardown. |
 | `lib/state.js` | Single source of truth for mutable data and UI handles. |
-| `lib/ui.js` | Panel indicator, popup menu, prayer rows, top bar, Hijri display, badges. |
+| `lib/ui.js` | Panel indicator, popup summary, prayer grid, More section, top bar, Hijri, badges. |
 | `lib/prayerTimes.js` | Coordinate resolution, cache invalidation, online/offline time selection. |
 | `lib/adhan.js` | Prayer alarm scheduling, notification, Adhan playback. |
 | `logic/api.js` | AlAdhan calendar fetch, in-memory + disk cache, city geocoding. |

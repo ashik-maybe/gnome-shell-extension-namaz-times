@@ -25,8 +25,9 @@ Settings do not migrate.
 
 ## Features
 
-- Next prayer and countdown in the top bar; five daily prayer times in the menu.
-- Optional Midnight and Last Third of the night times.
+- Next prayer and countdown in the top bar, with a summary block at the top of
+  the menu and a five-row prayer grid.
+- Optional Midnight and Last Third times in a collapsible More section.
 - Adhan at prayer time, with full, 40-second, or 15-second playback, volume
   control, and per-prayer toggles.
 - Pre-prayer notifications with an optional sound.
@@ -41,8 +42,8 @@ Open GNOME Extensions, click the gear for **Namaz Times**, and set:
 
 - location: auto IP, city/country, or exact coordinates and timezone;
 - calculation method, juristic school, and per-prayer offsets;
-- notifications and Adhan playback;
-- language, numerals, top bar placement, and display format.
+- notifications and Adhan playback under **Alerts**;
+- language, numerals, top bar placement, and display format under **Appearance**.
 
 ## Development
 
