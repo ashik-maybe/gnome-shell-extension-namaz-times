@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install GNOME tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gjs libglib2.0-dev-bin nodejs gnome-shell
+
+      - name: Verify
+        run: |
+          for f in extension.js prefs.js lib/*.js logic/*.js tests/*.js; do
+            node --input-type=module --check < "$f" || exit 1
+          done
+          gjs -m tests/offlineCalc.test.js
+          gjs -m tests/prayerCompute.test.js
+          glib-compile-schemas schemas
+          git diff --exit-code schemas/gschemas.compiled
+
+      - name: Pack universal extension bundle
+        run: |
+          mkdir -p dist
+          gnome-extensions pack --force --out-dir=dist \
+            --extra-source=lib --extra-source=logic --extra-source=assets \
+            --extra-source=icon.svg --extra-source=icon.png --extra-source=LICENSE .
+          unzip -l dist/*.zip | grep -E 'lib/controller.js|logic/api.js|stylesheet.css'
+
+      - name: Create source archive
+        run: |
+          git archive --format=tar.gz --prefix=namaz-times/ \
+            -o "dist/namaz-times-${GITHUB_REF_NAME}.tar.gz" HEAD
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/*.zip
+            dist/*.tar.gz
