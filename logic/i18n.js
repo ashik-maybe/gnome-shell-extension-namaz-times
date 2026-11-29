@@ -1,6 +1,6 @@
 const Gettext = imports.gettext;
 
-const DOMAIN = 'salatprayertime@mazen.github.com';
+const DOMAIN = 'namaz-times@ashik-maybe';
 
 export function initTranslations(basePath) {
     try {

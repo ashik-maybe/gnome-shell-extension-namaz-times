@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="org.gnome.shell.extensions.salatprayertime" path="/org/gnome/shell/extensions/salatprayertime/">
+  <schema id="org.gnome.shell.extensions.namaztimes" path="/org/gnome/shell/extensions/namaztimes/">
 
     <!-- Location -->
     <key name="city" type="s"><default>'Makkah'</default><summary>City name</summary></key>

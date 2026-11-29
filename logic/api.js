@@ -2,7 +2,7 @@ import Soup from 'gi://Soup';
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 
-const CACHE_DIR        = GLib.build_filenamev([GLib.get_user_cache_dir(), 'salatprayertime']);
+const CACHE_DIR        = GLib.build_filenamev([GLib.get_user_cache_dir(), 'namaztimes']);
 const MONTHLY_CACHE    = GLib.build_filenamev([CACHE_DIR, 'monthly_cache.json']);
 const CACHE_MAX_AGE_MS = 5 * 24 * 60 * 60 * 1000;
 
