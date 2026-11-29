@@ -1,3 +1,11 @@
+FROM debian:bookworm-slim AS pack-tool
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends gnome-shell \
+    && rm -rf /var/lib/apt/lists/*
+
 FROM debian:bookworm-slim
 
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -12,9 +20,13 @@ RUN apt-get update \
         git \
         gjs \
         libglib2.0-bin \
+        libgnome-autoar-0-0 \
+        libjson-glib-1.0-0 \
+        libarchive13 \
         nodejs \
-        gnome-shell \
     && rm -rf /var/lib/apt/lists/*
+
+COPY --from=pack-tool /usr/bin/gnome-extensions /usr/bin/gnome-extensions
 
 WORKDIR /workspace
 
