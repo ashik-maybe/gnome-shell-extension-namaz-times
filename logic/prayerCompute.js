@@ -35,6 +35,11 @@ export function findNextPrayer(times, jsNow) {
 }
 
 const _nightCache = new Map();
+
+export function clearNightTimeCache() {
+    _nightCache.clear();
+}
+
 export function calcJafariNightTimes(maghribStr, fajrStr) {
     const key = (maghribStr || '') + '|' + (fajrStr || '');
     if (_nightCache.has(key)) return _nightCache.get(key);
