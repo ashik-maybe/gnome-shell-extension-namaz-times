@@ -1,3 +1,4 @@
+# Build stage only supplies the canonical gnome-extensions pack binary.
 FROM debian:bookworm-slim AS pack-tool
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -6,6 +7,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends gnome-shell \
     && rm -rf /var/lib/apt/lists/*
 
+# Runtime stage: only test/pack tooling, no desktop session or build toolchain.
 FROM debian:bookworm-slim
 
 ENV DEBIAN_FRONTEND=noninteractive \

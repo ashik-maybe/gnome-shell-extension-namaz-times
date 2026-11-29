@@ -333,6 +333,8 @@ export default class SalatPrayerTimePreferences extends ExtensionPreferences {
             subtitle: _('Preview your current adhan choice and volume')
         });
 
+        // Every test pipeline resource is cleared by stopTestAdhan(), including
+        // the bus watch; otherwise the preferences process leaks sources.
         let testPipeline = null;
         let testStopTimer = null;
         let testWatchId = null;

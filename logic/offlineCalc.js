@@ -79,6 +79,7 @@ function sunPosition(jd) {
  *
  * @returns {{ Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha }} — "HH:MM" strings
  */
+// Pure astronomical calculation. No GI imports, no clock reads; safe for tests.
 export function calcOfflineTimes(date, lat, lng, utcOffset, methodIndex, asrSchool) {
     lat = parseFloat(lat);
     lng = parseFloat(lng);

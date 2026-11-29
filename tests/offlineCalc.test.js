@@ -1,3 +1,5 @@
+// Run with `gjs -m tests/offlineCalc.test.js`. Imports stay relative so the
+// suite works from any checkout path.
 import { calcOfflineTimes, applyOffset, getHijriDate } from '../logic/offlineCalc.js';
 import { autoMethodFromCountry } from '../logic/methods.js';
 

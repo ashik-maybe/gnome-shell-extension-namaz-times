@@ -13,6 +13,7 @@ export class AlAdhanAPI {
         this._memoryKey   = null;
     }
 
+    // Soup.Session is created on first network use. Cached days need no session.
     _getSession() {
         if (!this.session) {
             this.session = new Soup.Session();
@@ -45,6 +46,7 @@ export class AlAdhanAPI {
      * Returns { timings, hijri } or null if cache is missing/stale/params changed.
      * hijri: { day, month: { number, en, ar }, year } as returned by AlAdhan.
      */
+    // All inputs that change the result must appear in this key.
     _cacheKey(lat, lng, method, school, tz) {
         return `${lat}|${lng}|${method}|${school}|${tz || ''}`;
     }

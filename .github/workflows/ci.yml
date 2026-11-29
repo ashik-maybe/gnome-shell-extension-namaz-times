@@ -11,6 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install GNOME tooling
         run: sudo apt-get update && sudo apt-get install -y gjs libglib2.0-dev-bin nodejs
+      # The compiled schema is tracked; any XML change must update both files.
       - name: Recompile schema and verify committed file
         run: |
           glib-compile-schemas schemas

@@ -18,6 +18,7 @@ export const AudioPlayer = GObject.registerClass({
         this._beepVolume   = null;
     }
 
+    // Gst.init() and playbin creation happen only on first playback.
     _ensurePlayer() {
         if (this._player)
             return true;
@@ -87,6 +88,7 @@ export const AudioPlayer = GObject.registerClass({
         );
     }
 
+    // One persistent sine pipeline is reused for all pre-prayer beeps.
     playBeep(volume = 0.3) {
         if (!Gst.is_initialized())
             Gst.init(null);

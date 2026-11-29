@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
+  <!-- Regenerate schemas/gschemas.compiled after editing any key. -->
   <schema id="org.gnome.shell.extensions.namaztimes" path="/org/gnome/shell/extensions/namaztimes/">
 
     <!-- Location -->

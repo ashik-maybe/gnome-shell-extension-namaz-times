@@ -17,6 +17,7 @@ export class LocationService {
         this._onFailure = onFailure;
     }
 
+    // Auto-location is skipped when coordinates exist, so this stays lazy.
     _getSession() {
         if (!this._session)
             this._session = new Soup.Session();

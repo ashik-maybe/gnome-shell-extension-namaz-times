@@ -1,3 +1,4 @@
+// Pure-module tests. Absolute file URLs would break CI and other checkouts.
 import { applyOffsets, findNextPrayer, calcJafariNightTimes } from '../logic/prayerCompute.js';
 
 let failures = 0;

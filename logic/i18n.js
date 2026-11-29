@@ -1,5 +1,6 @@
 const Gettext = imports.gettext;
 
+// Translations are optional; missing locale files must never stop the extension.
 const DOMAIN = 'namaz-times@ashik-maybe';
 
 export function initTranslations(basePath) {

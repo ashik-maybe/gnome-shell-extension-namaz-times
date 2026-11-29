@@ -11,6 +11,8 @@ export function applyOffsets(rawTimes, offsets) {
     return times;
 }
 
+// Returns both ms remaining and the absolute target time. The alarm uses `at`
+// so it can dedupe without being rearmed by the minute heartbeat.
 export function findNextPrayer(times, jsNow) {
     const base = jsNow.getTime();
     let nextPrayerName = null;
@@ -34,6 +36,7 @@ export function findNextPrayer(times, jsNow) {
     };
 }
 
+// Small memo keyed by Maghrib|Fajr. The controller clears it on date rollover.
 const _nightCache = new Map();
 
 export function clearNightTimeCache() {

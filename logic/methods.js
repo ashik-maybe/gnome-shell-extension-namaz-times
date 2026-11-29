@@ -1,6 +1,8 @@
 /**
  * Shared helpers for selecting an AlAdhan calculation method from a country name.
  * Pure module: no GNOME/GI imports, safe to import from both extension.js and prefs.js.
+ * Keep method indices in sync with the ComboRow in prefs.js and METHODS in
+ * logic/offlineCalc.js.
  */
 
 export function autoMethodFromCountry(country) {
