@@ -335,9 +335,11 @@ export default class SalatPrayerTimePreferences extends ExtensionPreferences {
 
         let testPipeline = null;
         let testStopTimer = null;
+        let testWatchId = null;
 
         const stopTestAdhan = () => {
             if (testStopTimer) { GLib.Source.remove(testStopTimer); testStopTimer = null; }
+            if (testWatchId) { GLib.Source.remove(testWatchId); testWatchId = null; }
             if (testPipeline)  { testPipeline.set_state(Gst.State.NULL); testPipeline = null; }
             testBtn.label = 'Test Adhan ▶';
         };
@@ -380,9 +382,12 @@ export default class SalatPrayerTimePreferences extends ExtensionPreferences {
                 }
 
                 const bus = testPipeline.get_bus();
-                bus.add_watch(GLib.PRIORITY_DEFAULT, (_bus, msg) => {
-                    if (msg.type === Gst.MessageType.EOS || msg.type === Gst.MessageType.ERROR)
+                testWatchId = bus.add_watch(GLib.PRIORITY_DEFAULT, (_bus, msg) => {
+                    if (msg.type === Gst.MessageType.EOS || msg.type === Gst.MessageType.ERROR) {
+                        testWatchId = null;
                         stopTestAdhan();
+                        return GLib.SOURCE_REMOVE;
+                    }
                     return GLib.SOURCE_CONTINUE;
                 });
 
