@@ -46,7 +46,7 @@ in tests. `lib/*` modules may use GNOME APIs and are bound to the controller pro
    and `school`.
 2. `lib/prayerTimes.js` asks `logic/api.js` for cached times. The cache key is
    `lat|lng|method|school|tz`; disk cache lives in
-   `$XDG_CACHE_HOME/salatprayertime/monthly_cache.json` and is valid for five days.
+   `$XDG_CACHE_HOME/namaztimes/monthly_cache.json` and is valid for five days.
 3. On cache miss, `logic/api.js` fetches the current and next month from AlAdhan.
    On failure, `logic/offlineCalc.js` computes today's times locally; the configured
    timezone supplies the UTC offset when valid, otherwise the system offset is used.

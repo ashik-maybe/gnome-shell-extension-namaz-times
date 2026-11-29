@@ -70,3 +70,15 @@ Format: context, decision, consequences, status.
 - Consequences: Update the owning doc, not the index, unless the workflow or safety
   rules change. Check `docs/KNOWN_ISSUES.md` before reporting a known bug.
 - Status: accepted, 2026-11-29.
+
+## AD-08 Rebrand to Namaz Times
+
+- Context: The fork diverged too far from the original project to keep its name,
+  UUID, schema, or cache identity.
+- Decision: Clean break to `namaz-times@ashik-maybe`, schema
+  `org.gnome.shell.extensions.namaztimes`, cache dir `namaztimes`, gettext domain
+  `namaz-times@ashik-maybe`, and repo `ashik-maybe/gnome-shell-extension-namaz-times`.
+  No settings migration. Users reinstall and reconfigure.
+- Consequences: Old settings and cached times are abandoned. Existing extensions
+  must be uninstalled. Documentation and zip names use the new identity.
+- Status: accepted, 2026-11-29.

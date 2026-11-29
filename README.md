@@ -1,23 +1,25 @@
-# Salaat Prayer Times
+# Namaz Times
 
 GNOME Shell extension for Islamic prayer times, Adhan notifications, and a
 verse-by-verse Quran player. Supports GNOME Shell 45–53.
 
 This is a standalone fork. It is **not published** on extensions.gnome.org.
+The rename is a clean break: uninstall the old extension and set it up again.
+Settings do not migrate.
 
 ## Install
 
 1. Build or obtain the extension zip:
    ```bash
-   git clone https://github.com/ashik-maybe/SalaatprayertimesGnome.git
-   cd SalaatprayertimesGnome
+   git clone https://github.com/ashik-maybe/gnome-shell-extension-namaz-times.git
+   cd gnome-shell-extension-namaz-times
    gnome-extensions pack --force .
    ```
 2. Install the zip:
    ```bash
-   gnome-extensions install salatprayertime@mazen.github.com.shell-extension.zip
+   gnome-extensions install namaz-times@ashik-maybe.shell-extension.zip
    ```
-3. Log out and back in, then enable **Salaat Prayer Times** in GNOME Extensions.
+3. Log out and back in, then enable **Namaz Times** in GNOME Extensions.
 
 ## Features
 
@@ -34,7 +36,7 @@ This is a standalone fork. It is **not published** on extensions.gnome.org.
 
 ## Configure
 
-Open GNOME Extensions, click the gear for **Salaat Prayer Times**, and set:
+Open GNOME Extensions, click the gear for **Namaz Times**, and set:
 
 - location: auto IP, city/country, or exact coordinates and timezone;
 - calculation method, juristic school, and per-prayer offsets;

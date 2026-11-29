@@ -5,9 +5,9 @@ file is an index; keep project specifics in `docs/`.
 
 ## Identity
 
-Standalone fork of **Salaat Prayer Times**, a GNOME Shell extension.
+Standalone fork of **Namaz Times**, a GNOME Shell extension.
 
-- `origin` (`ashik-maybe/SalaatprayertimesGnome`) is our repository.
+- `origin` (`ashik-maybe/gnome-shell-extension-namaz-times`) is our repository.
 - `upstream` (`MazenMohamed203/SalaatprayertimesGnome`) is historical reference only.
 - Do not merge from `upstream` automatically. Port changes only by explicit request,
   with verification. See `docs/FORK_POLICY.md`.

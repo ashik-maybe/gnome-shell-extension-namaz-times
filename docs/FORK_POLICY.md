@@ -9,7 +9,7 @@ fork of the original project.
 
 | Remote | Repository | Role |
 | --- | --- | --- |
-| `origin` | `ashik-maybe/SalaatprayertimesGnome` | Our source of truth. Push only here when asked. |
+| `origin` | `ashik-maybe/gnome-shell-extension-namaz-times` | Our source of truth. Push only here when asked. |
 | `upstream` | `MazenMohamed203/SalaatprayertimesGnome` | Historical reference. Read-only. |
 
 Do not merge from `upstream` automatically. If a user wants a fix from upstream,

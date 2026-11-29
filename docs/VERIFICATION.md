@@ -31,7 +31,7 @@ gnome-extensions pack --force --out-dir=/tmp/opencode .
 `glib-compile-schemas` must leave no diff in `schemas/gschemas.compiled`. The
 compiled schema is tracked and must be committed with any XML change.
 
-`gnome-extensions pack` writes `/tmp/opencode/salatprayertime@mazen.github.com.shell-extension.zip`.
+`gnome-extensions pack` writes `/tmp/opencode/namaz-times@ashik-maybe.shell-extension.zip`.
 The output directory is outside the repo so the working tree stays clean.
 
 ## Manual smoke test
