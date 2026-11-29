@@ -45,7 +45,9 @@ gjs -m tests/offlineCalc.test.js
 gjs -m tests/prayerCompute.test.js
 glib-compile-schemas schemas
 git diff --exit-code schemas/gschemas.compiled
-gnome-extensions pack --force --out-dir=/tmp/opencode .
+gnome-extensions pack --force --out-dir=/tmp/opencode \
+  --extra-source=lib --extra-source=logic --extra-source=assets \
+  --extra-source=icon.svg --extra-source=icon.png --extra-source=LICENSE .
 ```
 
 See `docs/VERIFICATION.md` for manual smoke steps and the definition of done.

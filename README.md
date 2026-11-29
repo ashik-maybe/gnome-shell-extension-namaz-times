@@ -13,7 +13,9 @@ Settings do not migrate.
    ```bash
    git clone https://github.com/ashik-maybe/gnome-shell-extension-namaz-times.git
    cd gnome-shell-extension-namaz-times
-   gnome-extensions pack --force .
+   gnome-extensions pack --force \
+     --extra-source=lib --extra-source=logic --extra-source=assets \
+     --extra-source=icon.svg --extra-source=icon.png --extra-source=LICENSE .
    ```
 2. Install the zip:
    ```bash
@@ -57,7 +59,9 @@ gjs -m tests/offlineCalc.test.js
 gjs -m tests/prayerCompute.test.js
 glib-compile-schemas schemas
 git diff --exit-code schemas/gschemas.compiled
-gnome-extensions pack --force --out-dir=/tmp/opencode .
+gnome-extensions pack --force --out-dir=/tmp/opencode \
+  --extra-source=lib --extra-source=logic --extra-source=assets \
+  --extra-source=icon.svg --extra-source=icon.png --extra-source=LICENSE .
 ```
 
 A lean development container is provided. It includes `gjs`, `glib-compile-schemas`,

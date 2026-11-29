@@ -25,7 +25,9 @@ gjs -m tests/offlineCalc.test.js
 gjs -m tests/prayerCompute.test.js
 glib-compile-schemas schemas
 git diff --exit-code schemas/gschemas.compiled
-gnome-extensions pack --force --out-dir=/tmp/opencode .
+gnome-extensions pack --force --out-dir=/tmp/opencode \
+  --extra-source=lib --extra-source=logic --extra-source=assets \
+  --extra-source=icon.svg --extra-source=icon.png --extra-source=LICENSE .
 ```
 
 `glib-compile-schemas` must leave no diff in `schemas/gschemas.compiled`. The
@@ -33,6 +35,10 @@ compiled schema is tracked and must be committed with any XML change.
 
 `gnome-extensions pack` writes `/tmp/opencode/namaz-times@ashik-maybe.shell-extension.zip`.
 The output directory is outside the repo so the working tree stays clean.
+
+Plain `gnome-extensions pack .` omits subdirectories on this toolchain. Keep the
+`--extra-source` flags. Confirm the zip contains `lib/controller.js`, `logic/api.js`,
+`assets/audio/Adhan.mp3`, `icon.svg`, `icon.png`, and `stylesheet.css`.
 
 ## Manual smoke test
 
